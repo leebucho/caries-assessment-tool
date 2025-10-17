@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>う蝕活動性評価ツール</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- PWA用の設定 -->
+    <meta name="theme-color" content="#ffffff"/>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="images/icon-192x192.png">
+
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+        }
+        .tab-button.active {
+            border-color: #3b82f6;
+            color: #3b82f6;
+            background-color: #eff6ff;
+        }
+        .result-active {
+            background-color: #fef2f2;
+            border-color: #ef4444;
+            color: #b91c1c;
+        }
+        .result-arrested {
+            background-color: #f0fdf4;
+            border-color: #22c55e;
+            color: #15803d;
+        }
+        .tab-content {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .hidden-content {
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 flex items-center justify-center min-h-screen p-4">
+
+    <main class="w-full max-w-2xl bg-white p-6 sm:p-8 rounded-2xl shadow-lg border border-gray-200">
+        <header class="text-center mb-6">
+             <div class="flex justify-center items-center mx-auto w-16 h-16 bg-blue-100 rounded-full mb-4">
+                <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">う蝕活動性評価ツール</h1>
+            <p class="text-sm text-gray-500 mt-2">Caries Activity Assessment Tool</p>
+            <p class="text-xs text-gray-400 mt-2">
+                Based on Ekstrand KR, Martignon S, et al. (2007, 2008) as cited in Ekstrand et al. (2009)
+            </p>
+        </header>
+
+        <!-- Tab buttons -->
+        <div class="mb-6 border-b border-gray-200">
+            <nav class="flex -mb-px" aria-label="Tabs">
+                <button id="tab-coronal-btn" onclick="switchTab('coronal')" class="tab-button active w-1/2 py-4 px-1 text-center border-b-2 font-medium text-sm sm:text-base">
+                    歯冠部う蝕 (Coronal)
+                </button>
+                <button id="tab-root-btn" onclick="switchTab('root')" class="tab-button w-1/2 py-4 px-1 text-center border-b-2 font-medium text-sm sm:text-base border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                    根面う蝕 (Root)
+                </button>
+            </nav>
+        </div>
+
+        <!-- Coronal Caries Assessment Section -->
+        <div id="tab-coronal-content" class="tab-content">
+            <form id="coronal-form" class="space-y-6">
+                <div>
+                    <label class="block text-base font-semibold text-gray-700 mb-2">1. 視診所見 (Visual Appearance)</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-center">
+                                <input type="radio" name="visual" value="1" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500" checked>
+                                <span class="ml-3 text-sm text-gray-700">褐色斑 (Brown Spot)</span>
+                            </div>
+                            <!-- 画像をここに挿入 -->
+                            <img src="https://placehold.co/64x64/e0e0e0/757575?text=Img" alt="褐色斑の画像" class="w-16 h-16 object-cover rounded-md bg-gray-100">
+                        </label>
+                        <label class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-center">
+                                <input type="radio" name="visual" value="3" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                                <span class="ml-3 text-sm text-gray-700">白斑 (White Spot)</span>
+                            </div>
+                            <!-- 画像をここに挿入 -->
+                            <img src="https://placehold.co/64x64/e0e0e0/757575?text=Img" alt="白斑の画像" class="w-16 h-16 object-cover rounded-md bg-gray-100">
+                        </label>
+                        <label class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-center">
+                                <input type="radio" name="visual" value="4" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                                <span class="ml-3 text-sm text-gray-700">実質欠損/歯質下方の陰影 (Cavitated/Shadow)</span>
+                            </div>
+                            <!-- 画像をここに挿入 -->
+                            <img src="https://placehold.co/64x64/e0e0e0/757575?text=Img" alt="実質欠損の画像" class="w-16 h-16 object-cover rounded-md bg-gray-100">
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-base font-semibold text-gray-700 mb-2">2. プラーク停滞部位 (Plaque Stagnation Area)</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-center">
+                                <input type="radio" name="stagnation" value="1" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500" checked>
+                                <span class="ml-3 text-sm text-gray-700">いいえ (No)</span>
+                            </div>
+                            <!-- 画像をここに挿入 -->
+                            <img src="https://placehold.co/64x64/e0e0e0/757575?text=Img" alt="プラーク停滞なしの画像" class="w-16 h-16 object-cover rounded-md bg-gray-100">
+                        </label>
+                        <label class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-center">
+                                <input type="radio" name="stagnation" value="3" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                                <span class="ml-3 text-sm text-gray-700">はい (Yes)</span>
+                            </div>
+                            <!-- 画像をここに挿入 -->
+                            <img src="https://placehold.co/64x64/e0e0e0/757575?text=Img" alt="プラーク停滞ありの画像" class="w-16 h-16 object-cover rounded-md bg-gray-100">
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-base font-semibold text-gray-700 mb-2">3. 触診所見 (Tactile Sensation)</label>
+                    <div class="space-y-2">
+                         <label class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-center">
+                                <input type="radio" name="tactile" value="2" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500" checked>
+                                <span class="ml-3 text-sm text-gray-700">滑沢/硬い (Smooth/Hard)</span>
+                            </div>
+                            <!-- 画像をここに挿入 -->
+                            <img src="https://placehold.co/64x64/e0e0e0/757575?text=Img" alt="滑沢/硬いの画像" class="w-16 h-16 object-cover rounded-md bg-gray-100">
+                        </label>
+                        <label class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-center">
+                                <input type="radio" name="tactile" value="4" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                                <span class="ml-3 text-sm text-gray-700">粗造/軟らかい (Rough/Soft)</span>
+                            </div>
+                            <!-- 画像をここに挿入 -->
+                            <img src="https://placehold.co/64x64/e0e0e0/757575?text=Img" alt="粗造/軟らかいの画像" class="w-16 h-16 object-cover rounded-md bg-gray-100">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex space-x-4">
+                    <button type="button" onclick="assessCoronal()" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                        評価 (Assess)
+                    </button>
+                    <button type="reset" onclick="resetForm('coronal')" class="w-full bg-gray-200 text-gray-700 font-bold py-3 px-4 rounded-lg hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 transition-colors">
+                        リセット
+                    </button>
+                </div>
+            </form>
+            <div id="coronal-result" class="mt-6 p-4 rounded-lg border text-center text-lg font-medium hidden"></div>
+        </div>
+
+        <!-- Root Caries Assessment Section -->
+        <div id="tab-root-content" class="tab-content hidden-content">
+            <form id="root-form" class="space-y-6">
+                <div>
+                    <label class="block text-base font-semibold text-gray-700 mb-2">1. 硬さ (Texture)</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-center">
+                                <input type="radio" name="texture" value="0" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500" checked>
+                                <span class="ml-3 text-sm text-gray-700">硬い (Hard)</span>
+                            </div>
+                             <!-- 画像をここに挿入 -->
+                             <img src="https://placehold.co/64x64/e0e0e0/757575?text=Img" alt="硬い根面の画像" class="w-16 h-16 object-cover rounded-md bg-gray-100">
+                        </label>
+                        <label class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                           <div class="flex items-center">
+                                <input type="radio" name="texture" value="1" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                                <span class="ml-3 text-sm text-gray-700">革様状 (Leathery)</span>
+                            </div>
+                             <!-- 画像をここに挿入 -->
+                             <img src="https://placehold.co/64x64/e0e0e0/757575?text=Img" alt="革様状の根面の画像" class="w-16 h-16 object-cover rounded-md bg-gray-100">
+                        </label>
+                        <label class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-center">
+                                <input type="radio" name="texture" value="3" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                                <span class="ml-3 text-sm text-gray-700">軟らかい (Soft)</span>
+                            </div>
+                             <!-- 画像をここに挿入 -->
+                             <img src="https://placehold.co/64x64/e0e0e0/757575?text=Img" alt="軟らかい根面の画像" class="w-16 h-16 object-cover rounded-md bg-gray-100">
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-base font-semibold text-gray-700 mb-2">2. 輪郭 (Contour)</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-center">
+                                <input type="radio" name="contour" value="1" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500" checked>
+                                <span class="ml-3 text-sm text-gray-700">窩洞なし/窩洞辺縁が滑沢 (No cavitation/Smooth border)</span>
+                            </div>
+                            <!-- 画像をここに挿入 -->
+                             <img src="https://placehold.co/64x64/e0e0e0/757575?text=Img" alt="窩洞なしの画像" class="w-16 h-16 object-cover rounded-md bg-gray-100">
+                        </label>
+                        <label class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-center">
+                                <input type="radio" name="contour" value="2" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                                <span class="ml-3 text-sm text-gray-700">不整な辺縁を持つ窩洞 (Cavity with irregular border)</span>
+                            </div>
+                            <!-- 画像をここに挿入 -->
+                             <img src="https://placehold.co/64x64/e0e0e0/757575?text=Img" alt="不整な辺縁を持つ窩洞の画像" class="w-16 h-16 object-cover rounded-md bg-gray-100">
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-base font-semibold text-gray-700 mb-2">3. 歯肉縁からの距離 (Distance from Gingival Margin)</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-center">
+                                <input type="radio" name="distance" value="1" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500" checked>
+                                <span class="ml-3 text-sm text-gray-700">1mm以上 (≥1 mm)</span>
+                            </div>
+                            <!-- 画像をここに挿入 -->
+                             <img src="https://placehold.co/64x64/e0e0e0/757575?text=Img" alt="歯肉縁から1mm以上の画像" class="w-16 h-16 object-cover rounded-md bg-gray-100">
+                        </label>
+                        <label class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-center">
+                                <input type="radio" name="distance" value="2" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                                <span class="ml-3 text-sm text-gray-700">1mm未満 (<1 mm)</span>
+                            </div>
+                             <!-- 画像をここに挿入 -->
+                             <img src="https://placehold.co/64x64/e0e0e0/757575?text=Img" alt="歯肉縁から1mm未満の画像" class="w-16 h-16 object-cover rounded-md bg-gray-100">
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-base font-semibold text-gray-700 mb-2">4. 色調 (Color)</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                           <div class="flex items-center">
+                                <input type="radio" name="color" value="1" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500" checked>
+                                <span class="ml-3 text-sm text-gray-700">暗褐色/黒色 (Dark brown/Black)</span>
+                            </div>
+                             <!-- 画像をここに挿入 -->
+                             <img src="https://placehold.co/64x64/e0e0e0/757575?text=Img" alt="暗褐色の根面の画像" class="w-16 h-16 object-cover rounded-md bg-gray-100">
+                        </label>
+                        <label class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-center">
+                                <input type="radio" name="color" value="2" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                                <span class="ml-3 text-sm text-gray-700">明褐色/黄色 (Light brown/Yellowish)</span>
+                            </div>
+                             <!-- 画像をここに挿入 -->
+                             <img src="https://placehold.co/64x64/e0e0e0/757575?text=Img" alt="明褐色の根面の画像" class="w-16 h-16 object-cover rounded-md bg-gray-100">
+                        </label>
+                    </div>
+                </div>
+
+                 <div class="flex space-x-4">
+                    <button type="button" onclick="assessRoot()" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                        評価 (Assess)
+                    </button>
+                    <button type="reset" onclick="resetForm('root')" class="w-full bg-gray-200 text-gray-700 font-bold py-3 px-4 rounded-lg hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 transition-colors">
+                        リセット
+                    </button>
+                </div>
+            </form>
+            <div id="root-result" class="mt-6 p-4 rounded-lg border text-center text-lg font-medium hidden"></div>
+        </div>
+    </main>
+
+    <script>
+        // PWA: Service Workerの登録
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                .then(registration => {
+                    console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                })
+                .catch(err => {
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+        }
+
+        function switchTab(tabName) {
+            const coronalContent = document.getElementById('tab-coronal-content');
+            const rootContent = document.getElementById('tab-root-content');
+            const coronalBtn = document.getElementById('tab-coronal-btn');
+            const rootBtn = document.getElementById('tab-root-btn');
+
+            if (tabName === 'coronal') {
+                coronalContent.style.display = 'block';
+                rootContent.style.display = 'none';
+                setTimeout(() => {
+                    coronalContent.classList.remove('hidden-content');
+                    rootContent.classList.add('hidden-content');
+                }, 10);
+                coronalBtn.classList.add('active');
+                rootBtn.classList.remove('active');
+            } else {
+                rootContent.style.display = 'block';
+                coronalContent.style.display = 'none';
+                 setTimeout(() => {
+                    rootContent.classList.remove('hidden-content');
+                    coronalContent.classList.add('hidden-content');
+                }, 10);
+                rootBtn.classList.add('active');
+                coronalBtn.classList.remove('active');
+            }
+            resetForm('coronal');
+            resetForm('root');
+        }
+
+        function assessCoronal() {
+            const form = document.getElementById('coronal-form');
+            const visual = parseInt(form.elements['visual'].value);
+            const stagnation = parseInt(form.elements['stagnation'].value);
+            const tactile = parseInt(form.elements['tactile'].value);
+            const resultDiv = document.getElementById('coronal-result');
+
+            const totalScore = visual + stagnation + tactile;
+
+            let resultText = '';
+            let resultClass = '';
+
+            if (totalScore >= 8) {
+                resultText = `スコア: ${totalScore} - 活動性の可能性が高い (Likely Active)`;
+                resultClass = 'result-active';
+            } else {
+                resultText = `スコア: ${totalScore} - 非活動性の可能性が高い (Likely Arrested)`;
+                resultClass = 'result-arrested';
+            }
+
+            resultDiv.textContent = resultText;
+            resultDiv.className = 'mt-6 p-4 rounded-lg border text-center text-lg font-medium';
+            resultDiv.classList.add(resultClass);
+            resultDiv.classList.remove('hidden');
+        }
+
+        function assessRoot() {
+            const form = document.getElementById('root-form');
+            const texture = parseInt(form.elements['texture'].value);
+            const contour = parseInt(form.elements['contour'].value);
+            const distance = parseInt(form.elements['distance'].value);
+            const color = parseInt(form.elements['color'].value);
+            const resultDiv = document.getElementById('root-result');
+            
+            const totalScore = texture + contour + distance + color;
+
+            let resultText = '';
+            let resultClass = '';
+            
+            if (totalScore >= 6) {
+                resultText = `スコア: ${totalScore} - 活動性の可能性が高い (Likely Active)`;
+                resultClass = 'result-active';
+            } else {
+                resultText = `スコア: ${totalScore} - 非活動性の可能性が高い (Likely Arrested)`;
+                resultClass = 'result-arrested';
+            }
+            
+            resultDiv.textContent = resultText;
+            resultDiv.className = 'mt-6 p-4 rounded-lg border text-center text-lg font-medium';
+            resultDiv.classList.add(resultClass);
+            resultDiv.classList.remove('hidden');
+        }
+
+        function resetForm(formType) {
+            const resultDiv = document.getElementById(`${formType}-result`);
+            if (resultDiv) {
+                resultDiv.classList.add('hidden');
+                resultDiv.textContent = '';
+                resultDiv.className = 'mt-6 p-4 rounded-lg border text-center text-lg font-medium hidden';
+            }
+             if (formType === 'coronal') {
+                document.getElementById('coronal-form').reset();
+             } else {
+                document.getElementById('root-form').reset();
+             }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            switchTab('coronal');
+        });
+    </script>
+</body>
+</html>
+
